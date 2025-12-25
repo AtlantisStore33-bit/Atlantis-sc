@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlantis Store    </title>
+    <!-- خط تجوال من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .search-shadow {
+            box-shadow: 0 1px 6px 0 rgba(32, 33, 36, 0.28);
+        }
+        .search-shadow:hover, .search-shadow:focus-within {
+            box-shadow: 0 1px 6px 0 rgba(32, 33, 36, 0.28), 0 1px 6px 0 rgba(32, 33, 36, 0.28);
+            border-color: transparent;
+        }
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            transform: translateY(-2px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col items-center pt-20 px-4">
+
+    <!-- الشعار والعنوان -->
+    <div class="text-center mb-8 animate-fade-in-down">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-blue-600 mb-2 tracking-tight flex items-center justify-center">
+            <span class="bg-blue-600 text-white text-3xl md:text-5xl px-3 py-1 rounded-xl ml-3 shadow-lg font-sans tracking-tighter border-2 border-blue-400">AS</span>
+            Atlantis
+        </h1>
+        <p class="text-gray-500 text-lg font-medium">بوابتك للعالم الرقمي</p>
+    </div>
+
+    <!-- شريط البحث -->
+    <div class="w-full max-w-2xl relative mb-12 group">
+        <div class="search-shadow flex items-center bg-white rounded-full border border-gray-200 px-5 py-3 w-full transition-all duration-300">
+            <i class="fas fa-search text-gray-400 text-lg ml-4"></i>
+            <input type="text" 
+                   id="searchInput" 
+                   placeholder="ابحث عن سؤالك هنا... (مثال: الأسعار، الخدمات)" 
+                   class="flex-grow outline-none text-gray-700 text-lg placeholder-gray-400 bg-transparent"
+                   onkeyup="filterQuestions()">
+            <i class="fas fa-microphone text-blue-500 text-lg cursor-pointer hover:text-blue-700 transition mr-2" title="بحث صوتي (محاكاة)"></i>
+        </div>
+    </div>
+
+    <!-- منطقة الأسئلة (النتائج) -->
+    <div class="w-full max-w-3xl space-y-4" id="faqContainer">
+        
+        <!-- السؤال 1 -->
+        <div class="faq-item bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md cursor-pointer group" onclick="toggleAnswer(this)">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">ماذا تقدمون في متجر أتلانتس؟</h3>
+                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300 transform group-hover:text-blue-500"></i>
+            </div>
+            <div class="answer hidden mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                <p class="flex items-center"><i class="fas fa-check-circle text-green-500 ml-2"></i> نقدم خدمات تصميم وبرمجة مواقع إلكترونية متكاملة واحترافية تناسب جميع الأنشطة التجارية والشخصية.</p>
+            </div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="faq-item bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md cursor-pointer group" onclick="toggleAnswer(this)">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">كم أسعار تصميم المواقع؟</h3>
+                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300 transform group-hover:text-blue-500"></i>
+            </div>
+            <div class="answer hidden mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                <p class="font-bold text-blue-600 text-lg">أسعارنا تنافسية جداً!</p>
+                <p>تتراوح أسعار باقات التصميم لدينا من <span class="bg-yellow-100 px-2 rounded font-bold text-gray-800">300 د.ل</span> وتصل إلى <span class="bg-yellow-100 px-2 rounded font-bold text-gray-800">1500 د.ل</span> حسب حجم ومواصفات المشروع.</p>
+            </div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="faq-item bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md cursor-pointer group" onclick="toggleAnswer(this)">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">كيف يمكنني التواصل معكم للطلب؟</h3>
+                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300 transform group-hover:text-blue-500"></i>
+            </div>
+            <div class="answer hidden mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                <p>يمكنك التواصل معنا مباشرة وبشكل فوري عبر الواتساب:</p>
+                <a href="https://wa.me/966565165176" target="_blank" class="inline-flex items-center mt-3 bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition shadow-lg hover:shadow-green-500/30">
+                    <i class="fab fa-whatsapp text-xl ml-2"></i>
+                    <span>اضغط هنا للمحادثة (+966565165176)</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- السؤال 4 -->
+        <div class="faq-item bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md cursor-pointer group" onclick="toggleAnswer(this)">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">كم يستغرق تنفيذ الموقع الإلكتروني؟</h3>
+                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300 transform group-hover:text-blue-500"></i>
+            </div>
+            <div class="answer hidden mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                <p>نحرص على السرعة والجودة معاً. عادة ما يستغرق العمل من <strong>3 إلى 5 أيام عمل</strong> لتسليم الموقع جاهزاً بالكامل، وذلك يعتمد على تفاصيل طلبك.</p>
+            </div>
+        </div>
+
+        <!-- السؤال 5 -->
+        <div class="faq-item bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md cursor-pointer group" onclick="toggleAnswer(this)">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">هل المواقع تدعم الهواتف الذكية؟</h3>
+                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300 transform group-hover:text-blue-500"></i>
+            </div>
+            <div class="answer hidden mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                <p>بالتأكيد! جميع المواقع التي نصممها متجاوبة كلياً (Responsive) وتعمل بكفاءة عالية على جميع الأجهزة (جوال، تابلت، كمبيوتر).</p>
+            </div>
+        </div>
+        
+        <!-- رسالة عند عدم وجود نتائج -->
+        <div id="noResults" class="hidden text-center text-gray-500 py-8">
+            <i class="fas fa-search-minus text-4xl mb-3 text-gray-300"></i>
+            <p>عذراً، لم يتم العثور على نتائج مطابقة لبحثك.</p>
+        </div>
+
+    </div>
+
+    <!-- زر التواصل العائم -->
+    <a href="https://wa.me/966565165176" target="_blank" class="fixed bottom-6 left-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl transition-all transform hover:scale-110 z-50 flex items-center justify-center group">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <span class="absolute left-full ml-2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">تواصل معنا</span>
+    </a>
+
+    <!-- Footer بسيط -->
+    <footer class="mt-auto py-8 text-center text-gray-400 text-sm">
+        <p>&copy; 2024 Atlantis Store. جميع الحقوق محفوظة.</p>
+        <div class="mt-2 space-x-4 space-x-reverse">
+            <a href="#" class="hover:text-blue-500 transition">الخصوصية</a>
+            <a href="#" class="hover:text-blue-500 transition">الشروط والأحكام</a>
+        </div>
+    </footer>
+
+    <script>
+        // وظيفة فتح وإغلاق الأسئلة (الأكورديون)
+        function toggleAnswer(element) {
+            const answer = element.querySelector('.answer');
+            const icon = element.querySelector('.fa-chevron-down');
+            
+            // إغلاق كل الإجابات الأخرى (اختياري - لجعل التجربة أنظف)
+            const allAnswers = document.querySelectorAll('.answer');
+            const allIcons = document.querySelectorAll('.fa-chevron-down');
+            
+            allAnswers.forEach((item) => {
+                if (item !== answer) item.classList.add('hidden');
+            });
+            allIcons.forEach((item) => {
+                if (item !== icon) item.classList.remove('rotate-180');
+            });
+
+            // تبديل حالة العنصر الحالي
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // وظيفة البحث الحية
+        function filterQuestions() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const container = document.getElementById('faqContainer');
+            const cards = container.getElementsByClassName('faq-item');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const question = cards[i].querySelector('h3').textContent || cards[i].querySelector('h3').innerText;
+                const answer = cards[i].querySelector('.answer').textContent || cards[i].querySelector('.answer').innerText;
+                
+                // البحث في السؤال والإجابة معاً
+                if (question.toUpperCase().indexOf(filter) > -1 || answer.toUpperCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            // إظهار رسالة "لا توجد نتائج" إذا لم يظهر أي سؤال
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
